@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![CI](https://github.com/sourav-dhar/MEMo/actions/workflows/ci.yml/badge.svg)](https://github.com/sourav-dhar/MEMo/actions/workflows/ci.yml)
+[![CI](https://github.com/daharalabs/MEMo/actions/workflows/ci.yml/badge.svg)](https://github.com/daharalabs/MEMo/actions/workflows/ci.yml)
 [![Paper](https://img.shields.io/badge/the_paper-arXiv_2605.15156-1c1a17?style=flat-square&labelColor=f6f1e7&color=c73e1d)](https://arxiv.org/abs/2605.15156)
 [![Compute](https://img.shields.io/badge/compute-Modal,_~%241.6_spent-1c1a17?style=flat-square&labelColor=f6f1e7&color=1c1a17)](docs/experiments/001-lora-recipe.md)
 [![License](https://img.shields.io/badge/license-MIT-1c1a17?style=flat-square&labelColor=f6f1e7&color=1c1a17)](LICENSE)
@@ -67,7 +67,7 @@ Six systems answered the same 41 held-out questions, graded blind by Claude Sonn
 
 **The three-stage protocol did not beat asking the memory directly** (22% against 27%, p = 0.77, unresolved). At this memory quality the memory is the bottleneck, so this is not evidence against the paper, whose memory was far stronger.
 
-**A small memory hallucinates instead of abstaining.** On 15 questions the corpus cannot answer, the memory alone invents an answer 93% of the time, and the protocol only brings that to 87%. That is the open problem the abstention experiment ([#6](https://github.com/sourav-dhar/MEMo/issues/6)) targets.
+**A small memory hallucinates instead of abstaining.** On 15 questions the corpus cannot answer, the memory alone invents an answer 93% of the time, and the protocol only brings that to 87%. That is the open problem the abstention experiment ([#6](https://github.com/daharalabs/MEMo/issues/6)) targets.
 
 ### The failures taught more than the successes
 
@@ -86,7 +86,7 @@ Six systems answered the same 41 held-out questions, graded blind by Claude Sonn
 
 ### How sure are we
 
-Not very. With 41 questions, any one accuracy carries a 95% interval of roughly ±15 points, so differences smaller than that are reported as *unresolved* and never as findings. Each configuration was trained once. Some of the 15 "unanswerable" questions turned out to have a defensible negative answer in the corpus, and the reference answers are wordier than the questions ask for; both are tracked in [#19](https://github.com/sourav-dhar/MEMo/issues/19). A second model reviewed the two largest pull requests ([#7](https://github.com/sourav-dhar/MEMo/pull/7) and [#18](https://github.com/sourav-dhar/MEMo/pull/18)) and raised 27 issues across three passes; each was fixed and pinned by a test, apart from two minor ones I accepted and documented. It is an automated reviewer, not a human one.
+Not very. With 41 questions, any one accuracy carries a 95% interval of roughly ±15 points, so differences smaller than that are reported as *unresolved* and never as findings. Each configuration was trained once. Some of the 15 "unanswerable" questions turned out to have a defensible negative answer in the corpus, and the reference answers are wordier than the questions ask for; both are tracked in [#19](https://github.com/daharalabs/MEMo/issues/19). A second model reviewed the two largest pull requests ([#7](https://github.com/daharalabs/MEMo/pull/7) and [#18](https://github.com/daharalabs/MEMo/pull/18)) and raised 27 issues across three passes; each was fixed and pinned by a test, apart from two minor ones I accepted and documented. It is an automated reviewer, not a human one.
 
 Full tables: [`runs/eval/v3c/results.md`](runs/eval/v3c/results.md) · every answer, verdict and audit row is committed beside it.
 
@@ -95,9 +95,9 @@ Full tables: [`runs/eval/v3c/results.md`](runs/eval/v3c/results.md) · every ans
 | | Act | Deliverable | |
 |---|---|---|---|
 | 001 | Scaffolding | repo, design doc, paper digest | done |
-| 002 | The artifact | synthesis pipeline, LoRA memory, three-stage protocol, `scripts/chat.py` | done · sample transcripts wait on a human check of the real-person material ([#8](https://github.com/sourav-dhar/MEMo/issues/8)) |
-| 003 | The measurements | six systems, blind judge, pre-registered hypotheses | first pass done · more questions and seeds next ([#19](https://github.com/sourav-dhar/MEMo/issues/19)) |
-| 004 | The unexplored | reflection diversity ([#20](https://github.com/sourav-dhar/MEMo/issues/20)), abstention ([#6](https://github.com/sourav-dhar/MEMo/issues/6)), corpus-only grouping ([#5](https://github.com/sourav-dhar/MEMo/issues/5)), memory-family matrix ([#4](https://github.com/sourav-dhar/MEMo/issues/4)), temporal staleness ([#3](https://github.com/sourav-dhar/MEMo/issues/3)) | open |
+| 002 | The artifact | synthesis pipeline, LoRA memory, three-stage protocol, `scripts/chat.py` | done · sample transcripts wait on a human check of the real-person material ([#8](https://github.com/daharalabs/MEMo/issues/8)) |
+| 003 | The measurements | six systems, blind judge, pre-registered hypotheses | first pass done · more questions and seeds next ([#19](https://github.com/daharalabs/MEMo/issues/19)) |
+| 004 | The unexplored | reflection diversity ([#20](https://github.com/daharalabs/MEMo/issues/20)), abstention ([#6](https://github.com/daharalabs/MEMo/issues/6)), corpus-only grouping ([#5](https://github.com/daharalabs/MEMo/issues/5)), memory-family matrix ([#4](https://github.com/daharalabs/MEMo/issues/4)), temporal staleness ([#3](https://github.com/daharalabs/MEMo/issues/3)) | open |
 | 005 | The dispatch | write-up of what held and what didn't | — |
 
 **The ledger.** $19.64 of API spend (corpus drafting 1.72 · reflection synthesis 11.45 · independent reviews 3.91 · judges 2.56) and $1.56 of Modal GPU, failed attempts included. Every paid call is cached, written to [`runs/ledger.jsonl`](runs/ledger.jsonl) before use, and stopped by a hard cap.
